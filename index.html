@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tripura Handloom & Handicrafts - Crafted by Tradition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        bamboo: {
+                            50: '#f7f3ef',
+                            100: '#efe5d5',
+                            200: '#dfc9a8',
+                            300: '#cba674',
+                            400: '#b8894e',
+                            500: '#a6733f',
+                            600: '#8f5d34',
+                            700: '#74492d',
+                            800: '#603d29',
+                            900: '#523326',
+                        },
+                        risa: {
+                            50: '#fdf2f2',
+                            100: '#fce7e7',
+                            200: '#f9d0d0',
+                            300: '#f4a9a9',
+                            400: '#ec7878',
+                            500: '#d64545',
+                            600: '#b91c1c',
+                            700: '#991b1b',
+                            800: '#7f1d1d',
+                            900: '#6b1d1d',
+                        },
+                        cream: {
+                            50: '#fdfcf8',
+                            100: '#faf6ee',
+                            200: '#f5ecd8',
+                            300: '#edddb8',
+                            400: '#e3c892',
+                            500: '#d9b36e',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'weave': 'weave 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        weave: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '50%': { transform: 'translateX(10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom tribal patterns and textures */
+        .tribal-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a6733f' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .fabric-texture {
+            background-image: url("data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 3h1v1H1V3zm2-2h1v1H3V1z' fill='%23a6733f' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .bamboo-stripe {
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(166, 115, 63, 0.03) 10px,
+                rgba(166, 115, 63, 0.03) 11px
+            );
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f7f3ef;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a6733f;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        /* Product card hover effects */
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+        .product-card .product-overlay {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        /* Image zoom effect */
+        .zoom-container {
+            overflow: hidden;
+        }
+        .zoom-image {
+            transition: transform 0.5s ease;
+        }
+        .zoom-container:hover .zoom-image {
+            transform: scale(1.1);
+        }
+
+        /* Custom select styling */
+        select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        /* Loading shimmer */
+        .shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Toast notification */
+        .toast {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-out;
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Modal backdrop blur */
+        .modal-backdrop {
+            backdrop-filter: blur(8px);
+        }
+
+        /* Artisan card perspective */
+        .artisan-card {
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        .artisan-card:hover {
+            transform: rotateY(5deg) rotateX(5deg);
+        }
+
+        /* Text selection color */
+        ::selection {
+            background: rgba(166, 115, 63, 0.3);
+            color: inherit;
+        }
+
+        /* Smooth section transitions */
+        section {
+            position: relative;
+        }
+
+        /* Custom radio for color selection */
+        .color-radio:checked + label {
+            ring-width: 2px;
+            ring-offset-width: 2px;
+            ring-color: #a6733f;
+        }
+
+        /* Hide scrollbar for horizontal scroll */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Parallax effect */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #a6733f 0%, #991b1b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Dark mode specific patterns */
+        .dark .tribal-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d9b36e' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-cream-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors duration-300 fabric-texture">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-bamboo-200 dark:border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="showSection('home')">
+                    <div class="w-10 h-10 bg-gradient-to-br from-bamboo-600 to-risa-700 rounded-lg flex items-center justify-center text-white font-serif text-xl font-bold">T</div>
+                    <div class="hidden sm:block">
+                        <h1 class="font-serif text-xl font-bold text-bamboo-800 dark:text-cream-200">Tripura Handloom</h1>
+                        <p class="text-xs text-bamboo-600 dark:text-bamboo-400 tracking-wider">CRAFTED BY TRADITION</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="showSection('home')" class="nav-link text-sm font-medium hover:text-bamboo-600 dark:hover:text-bamboo-400 transition-colors">Home</button>
+                    <button onclick="showSection('shop')" class="nav-link text-sm font-medium hover:text-bamboo-600 dark:hover:text-bamboo-400 transition-colors">Shop</button>
+                    <button onclick="showSection('artisans')" class="nav-link text-sm font-medium hover:text-bamboo-600 dark:hover:text-bamboo-400 transition-colors">Artisans</button>
+                    <button onclick="showSection('culture')" class="nav-link text-sm font-medium hover:text-bamboo-600 dark:hover:text-bamboo-400 transition-colors">Culture</button>
+                    <button onclick="showSection('about')" class="nav-link text-sm font-medium hover:text-bamboo-600 dark:hover:text-bamboo-400 transition-colors">About</button>
+                </div>
+
+                <!-- Right Icons -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search -->
+                    <button onclick="toggleSearch()" class="p-2 hover:bg-bamboo-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    
+                    <!-- Language -->
+                    <div class="relative group">
+                        <button class="p-2 hover:bg-bamboo-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                            <i class="fas fa-globe text-lg"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-32 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-bamboo-200 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all transform origin-top-right">
+                            <button onclick="setLanguage('en')" class="block w-full text-left px-4 py-2 text-sm hover:bg-bamboo-50 dark:hover:bg-gray-700">English</button>
+                            <button onclick="setLanguage('bn')" class="block w-full text-left px-4 py-2 text-sm hover:bg-bamboo-50 dark:hover:bg-gray-700">Bengali</button>
+                            <button onclick="setLanguage('hi')" class="block w-full text-left px-4 py-2 text-sm hover:bg-bamboo-50 dark:hover:bg-gray-700">Hindi</button>
+                        </div>
+                    </div>
+
+                    <!-- Dark Mode -->
+                    <button onclick="toggleDarkMode()" class="p-2 hover:bg-bamboo-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                        <i class="fas fa-moon dark:hidden text-lg"></i>
+                        <i class="fas fa-sun hidden dark:block text-lg text-yellow-400"></i>
+                    </button>
+
+                    <!-- Wishlist -->
+                    <button onclick="showSection('wishlist')" class="relative p-2 hover:bg-bamboo-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                        <i class="fas fa-heart text-lg"></i>
+                        <span id="wishlist-count" class="absolute -top-1 -right-1 w-5 h-5 bg-risa-600 text-white text-xs rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+
+                    <!-- Cart -->
+                    <button onclick="toggleCart()" class="relative p-2 hover:bg-bamboo-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 bg-bamboo-600 text-white text-xs rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+
+                    <!-- User -->
+                    <button onclick="showSection('account')" class="p-2 hover:bg-bamboo-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                        <i class="fas fa-user text-lg"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 hover:bg-bamboo-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t border-bamboo-200 dark:border-gray-700">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <button onclick="showSection('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-bamboo-50 dark:hover:bg-gray-800">Home</button>
+                <button onclick="showSection('shop'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-bamboo-50 dark:hover:bg-gray-800">Shop</button>
+                <button onclick="showSection('artisans'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-bamboo-50 dark:hover:bg-gray-800">Artisans</button>
+                <button onclick="showSection('culture'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-bamboo-50 dark:hover:bg-gray-800">Culture</button>
+                <button onclick="showSection('about'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-bamboo-50 dark:hover:bg-gray-800">About</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div id="search-overlay" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 modal-backdrop" onclick="toggleSearch()"></div>
+        <div class="absolute top-20 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 border border-bamboo-200 dark:border-gray-700">
+                <div class="relative">
+                    <input type="text" id="search-input" placeholder="Search for handloom sarees, bamboo crafts..." 
+                           class="w-full pl-12 pr-4 py-4 bg-bamboo-50 dark:bg-gray-700 border-2 border-bamboo-200 dark:border-gray-600 rounded-xl text-lg focus:outline-none focus:border-bamboo-500 dark:focus:border-bamboo-400 transition-colors"
+                           oninput="handleSearch(this.value)">
+                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-bamboo-400 text-xl"></i>
+                </div>
+                <div id="search-results" class="mt-4 max-h-96 overflow-y-auto space-y-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 z-50 w-full max-w-md transform translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="absolute inset-0 bg-black/50 modal-backdrop" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white dark:bg-gray-900 shadow-2xl flex flex-col border-l border-bamboo-200 dark:border-gray-700">
+            <div class="p-6 border-b border-bamboo-200 dark:border-gray-700 flex justify-between items-center">
+                <h2 class="font-serif text-2xl font-bold text-bamboo-800 dark:text-cream-200">Your Cart</h2>
+                <button onclick="toggleCart()" class="p-2 hover:bg-bamboo-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <div class="text-center text-gray-500 dark:text-gray-400 py-12">
+                    <i class="fas fa-shopping-basket text-6xl mb-4 text-bamboo-300 dark:text-gray-700"></i>
+                    <p>Your cart is empty</p>
+                    <button onclick="showSection('shop'); toggleCart()" class="mt-4 text-bamboo-600 dark:text-bamboo-400 font-medium hover:underline">Start Shopping</button>
+                </div>
+            </div>
+            <div class="p-6 border-t border-bamboo-200 dark:border-gray-700 bg-bamboo-50 dark:bg-gray-800">
+                <div class="flex justify-between mb-2 text-sm">
+                    <span class="text-gray-600 dark:text-gray-400">Subtotal</span>
+                    <span id="cart-subtotal" class="font-semibold">₹0.00</span>
+                </div>
+                <div class="flex justify-between mb-4 text-sm">
+                    <span class="text-gray-600 dark:text-gray-400">Shipping</span>
+                    <span class="font-semibold text-green-600">Free</span>
+                </div>
+                <div class="flex justify-between mb-6 text-xl font-bold">
+                    <span>Total</span>
+                    <span id="cart-total">₹0.00</span>
+                </div>
+                <button onclick="showSection('checkout'); toggleCart()" class="w-full py-4 bg-gradient-to-r from-bamboo-600 to-bamboo-700 text-white rounded-xl font-semibold hover:from-bamboo-700 hover:to-bamboo-800 transition-all transform hover:scale-[1.02] shadow-lg">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2"></div>
+
+    <!-- Main Content Sections -->
+    <main class="pt-20">
+
+        <!-- HOME SECTION -->
+        <section id="home-section" class="section-active">
+            <!-- Hero -->
+            <div class="relative h-[90vh] overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-bamboo-900/90 to-bamboo-800/70 z-10"></div>
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=1920&q=80')] bg-cover bg-center"></div>
+                <div class="relative z-20 h-full flex items-center">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                        <div class="max-w-2xl animate-float">
+                            <div class="inline-block px-4 py-2 bg-risa-600/20 border border-risa-400/30 rounded-full text-risa-100 text-sm font-medium mb-6 backdrop-blur-sm">
+                                <i class="fas fa-award mr-2"></i>Authentic Tripura Crafts
+                            </div>
+                            <h1 class="font-serif text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
+                                Crafted by <span class="text-cream-400">Tradition</span>,<br>
+                                Loved <span class="text-cream-400">Worldwide</span>
+                            </h1>
+                            <p class="text-xl text-cream-200 mb-8 leading-relaxed max-w-lg">
+                                Discover exquisite handloom textiles and bamboo crafts, woven with centuries of heritage by master artisans from the hills of Tripura.
+                            </p>
+                            <div class="flex flex-wrap gap-4">
+                                <button onclick="showSection('shop')" class="px-8 py-4 bg-risa-700 hover:bg-risa-800 text-white rounded-full font-semibold transition-all transform hover:scale-105 shadow-xl">
+                                    Explore Collection
+                                </button>
+                                <button onclick="showSection('artisans')" class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white border-2 border-white/30 rounded-full font-semibold backdrop-blur-sm transition-all">
+                                    Meet Artisans
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-cream-50 dark:from-gray-900 to-transparent z-20"></div>
+            </div>
+
+            <!-- Featured Categories -->
+            <div class="py-20 tribal-pattern">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="font-serif text-4xl font-bold text-bamboo-900 dark:text-cream-200 mb-4">Our Heritage Collection</h2>
+                        <div class="w-24 h-1 bg-gradient-to-r from-bamboo-500 to-risa-600 mx-auto rounded-full"></div>
+                        <p class="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Each piece tells a story of tradition, skill, and the rich cultural tapestry of Tripura.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Category Cards -->
+                        <div class="group cursor-pointer" onclick="filterByCategory('handloom')">
+                            <div class="relative overflow-hidden rounded-2xl aspect-[3/4]">
+                                <img src="https://images.unsplash.com/photo-1610189012906-4e9a6b4d6c5f?w=600&q=80" alt="Handloom" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                                <div class="absolute bottom-0 left-0 right-0 p-6">
+                                    <h3 class="font-serif text-2xl font-bold text-white mb-2">Handloom</h3>
+                                    <p class="text-cream-200 text-sm mb-4">Risa, Sarees & Fabrics</p>
+                                    <span class="inline-flex items-center text-white text-sm font-medium group-hover:translate-x-2 transition-transform">
+                                        Explore <i class="fas fa-arrow-right ml-2"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group cursor-pointer" onclick="filterByCategory('bamboo')">
+                            <div class="relative overflow-hidden rounded-2xl aspect-[3/4]">
+                                <img src="https://images.unsplash.com/photo-1595408076683-5d0c523c0386?w=600&q=80" alt="Bamboo Crafts" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                                <div class="absolute bottom-0 left-0 right-0 p-6">
+                                    <h3 class="font-serif text-2xl font-bold text-white mb-2">Bamboo Crafts</h3>
+                                    <p class="text-cream-200 text-sm mb-4">Baskets, Decor & More</p>
+                                    <span class="inline-flex items-center text-white text-sm font-medium group-hover:translate-x-2 transition-transform">
+                                        Explore <i class="fas fa-arrow-right ml-2"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group cursor-pointer" onclick="filterByCategory('cane')">
+                            <div class="relative overflow-hidden rounded-2xl aspect-[3/4]">
+                                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Cane Furniture" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                                <div class="absolute bottom-0 left-0 right-0 p-6">
+                                    <h3 class="font-serif text-2xl font-bold text-white mb-2">Cane Furniture</h3>
+                                    <p class="text-cream-200 text-sm mb-4">Chairs, Tables & Shelves</p>
+                                    <span class="inline-flex items-center text-white text-sm font-medium group-hover:translate-x-2 transition-transform">
+                                        Explore <i class="fas fa-arrow-right ml-2"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group cursor-pointer" onclick="filterByCategory('decor')">
+                            <div class="relative overflow-hidden rounded-2xl aspect-[3/4]">
+                                <img src="https://images.unsplash.com/photo-1612196808214-b7e239e5bbae?w=600&q=80" alt="Home Decor" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                                <div class="absolute bottom-0 left-0 right-0 p-6">
+                                    <h3 class="font-serif text-2xl font-bold text-white mb-2">Home Decor</h3>
+                                    <p class="text-cream-200 text-sm mb-4">Wall Hangings & Lamps</p>
+                                    <span class="inline-flex items-center text-white text-sm font-medium group-hover:translate-x-2 transition-transform">
+                                        Explore <i class="fas fa-arrow-right ml-2"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meet the Artisan Preview -->
+            <div class="py-20 bg-bamboo-50 dark:bg-gray-800/50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="relative">
+                            <div class="absolute -top-4 -left-4 w-24 h-24 bg-risa-100 dark:bg-risa-900/30 rounded-full z-0"></div>
+                            <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl">
+                                <img src="https://images.unsplash.com/photo-1459749411177-0473ef716175?w=800&q=80" alt="Artisan at work" class="w-full h-[500px] object-cover">
+                            </div>
+                            <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-bamboo-100 dark:bg-bamboo-900/30 rounded-full z-0"></div>
+                        </div>
+                        <div>
+                            <div class="inline-block px-3 py-1 bg-risa-100 dark:bg-risa-900/30 text-risa-700 dark:text-risa-400 rounded-full text-sm font-medium mb-4">Meet the Artisan</div>
+                            <h2 class="font-serif text-4xl font-bold text-bamboo-900 dark:text-cream-200 mb-6">The Hands Behind the Craft</h2>
+                            <p class="text-gray-600 dark:text-gray-400 text-lg leading-relaxed mb-6">
+                                Behind every woven thread and carved bamboo piece is a story of dedication. Our artisans, many from remote villages in Tripura, preserve techniques passed down through generations.
+                            </p>
+                            <div class="grid grid-cols-2 gap-6 mb-8">
+                                <div class="p-4 bg-white dark:bg-gray-800 rounded-xl shadow-md">
+                                    <div class="text-3xl font-bold text-bamboo-600 mb-1">500+</div>
+                                    <div class="text-sm text-gray-600 dark:text-gray-400">Artisan Families</div>
+                                </div>
+                                <div class="p-4 bg-white dark:bg-gray-800 rounded-xl shadow-md">
+                                    <div class="text-3xl font-bold text-risa-600 mb-1">50+</div>
+                                    <div class="text-sm text-gray-600 dark:text-gray-400">Villages Reached</div>
+                                </div>
+                            </div>
+                            <button onclick="showSection('artisans')" class="px-8 py-3 bg-bamboo-700 hover:bg-bamboo-800 text-white rounded-full font-semibold transition-all inline-flex items-center">
+                                View All Artisans <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Products Carousel -->
+            <div class="py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-end mb-12">
+                        <div>
+                            <h2 class="font-serif text-4xl font-bold text-bamboo-900 dark:text-cream-200 mb-2">Featured Products</h2>
+                            <p class="text-gray-600 dark:text-gray-400">Handpicked selections from our master craftsmen</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="scrollProducts('left')" class="p-3 rounded-full border-2 border-bamboo-300 hover:bg-bamboo-100 dark:border-gray-600 dark:hover:bg-gray-800 transition-colors">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button onclick="scrollProducts('right')" class="p-3 rounded-full border-2 border-bamboo-300 hover:bg-bamboo-100 dark:border-gray-600 dark:hover:bg-gray-800 transition-colors">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="featured-products" class="flex space-x-6 overflow-x-auto hide-scrollbar pb-4 snap-x snap-mandatory">
+                        <!-- Products injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cultural Story -->
+            <div class="py-20 bg-gradient-to-br from-bamboo-900 to-bamboo-800 text-white relative overflow-hidden">
+                <div class="absolute inset-0 tribal-pattern opacity-10"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="text-center mb-12">
+                        <h2 class="font-serif text-4xl font-bold mb-4">Our Cultural Legacy</h2>
+                        <div class="w-24 h-1 bg-cream-400 mx-auto rounded-full"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all cursor-pointer" onclick="showSection('culture')">
+                            <div class="w-16 h-16 bg-risa-600 rounded-full flex items-center justify-center mb-6 text-2xl">
+                                <i class="fas fa-scroll"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold mb-3">Ancient Techniques</h3>
+                            <p class="text-cream-200 text-sm leading-relaxed">Discover the centuries-old weaving methods that make Tripura textiles unique in the world.</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all cursor-pointer" onclick="showSection('culture')">
+                            <div class="w-16 h-16 bg-bamboo-500 rounded-full flex items-center justify-center mb-6 text-2xl">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold mb-3">Sustainable Craft</h3>
+                            <p class="text-cream-200 text-sm leading-relaxed">Our bamboo and cane products are sourced responsibly, supporting both nature and livelihoods.</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all cursor-pointer" onclick="showSection('culture')">
+                            <div class="w-16 h-16 bg-risa-500 rounded-full flex items-center justify-center mb-6 text-2xl">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold mb-3">Community Impact</h3>
+                            <p class="text-cream-200 text-sm leading-relaxed">Every purchase directly supports artisan families and helps preserve indigenous craft traditions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHOP SECTION -->
+        <section id="shop-section" class="hidden min-h-screen">
+            <div class="bg-bamboo-100 dark:bg-gray-800/50 py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="font-serif text-4xl font-bold text-bamboo-900 dark:text-cream-200 mb-4">Our Collection</h1>
+                    <p class="text-gray-600 dark:text-gray-400">Authentic handcrafted treasures from Tripura</p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Filters Sidebar -->
+                    <div class="lg:w-64 flex-shrink-0">
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 sticky top-24">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-serif text-lg font-bold">Filters</h3>
+                                <button onclick="resetFilters()" class="text-sm text-bamboo-600 hover:text-bamboo-700">Reset</button>
+                            </div>
+                            
+                            <!-- Category Filter -->
+                            <div class="mb-6">
+                                <h4 class="font-semibold mb-3 text-sm uppercase tracking-wider text-gray-500 dark:text-gray-400">Category</h4>
+                                <div class="space-y-2">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="filter-category rounded border-gray-300 text-bamboo-600 focus:ring-bamboo-500" value="clothing" onchange="applyFilters()">
+                                        <span class="ml-2 text-sm">Clothing</span>
+                                    </label>
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="filter-category rounded border-gray-300 text-bamboo-600 focus:ring-bamboo-500" value="bamboo" onchange="applyFilters()">
+                                        <span class="ml-2 text-sm">Bamboo & Cane</span>
+                                    </label>
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="filter-category rounded border-gray-300 text-bamboo-600 focus:ring-bamboo-500" value="decor" onchange="applyFilters()">
+                                        <span class="ml-2 text-sm">Home Decor</span>
+                                    </label>
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="filter-category rounded border-gray-300 text-bamboo-600 focus:ring-bamboo-500" value="accessories" onchange="applyFilters()">
+                                        <span class="ml-2 text-sm">Accessories</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Price Filter -->
+                            <div class="mb-6">
+                                <h4 class="font-semibold mb-3 text-sm uppercase tracking-wider text-gray-500 dark:text-gray-400">Price Range</h4>
+                                <input type="range" id="price-range" min="0" max="50000" value="50000" class="w-full h-2 bg-bamboo-200 rounded-lg appearance-none cursor-pointer accent-bamboo-600" oninput="updatePriceLabel(); applyFilters()">
+                                <div class="flex justify-between mt-2 text-sm text-gray-600 dark:text-gray-400">
+                                    <span>₹0</span>
+                                    <span id="price-label">₹50,000</span>
+                                </div>
+                            </div>
+
+                            <!-- Material Filter -->
+                            <div class="mb-6">
+                                <h4 class="font-semibold mb-3 text-sm uppercase tracking-wider text-gray-500 dark:text-gray-400">Material</h4>
+                                <div class="space-y-2">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="filter-material rounded border-gray-300 text-bamboo-600 focus:ring-bamboo-500" value="cotton" onchange="applyFilters()">
+                                        <span class="ml-2 text-sm">Cotton</span>
+                                    </label>
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="filter-material rounded border-gray-300 text-bamboo-600 focus:ring-bamboo-500" value="silk" onchange="applyFilters()">
+                                        <span class="ml-2 text-sm">Silk</span>
+                                    </label>
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="filter-material rounded border-gray-300 text-bamboo-600 focus:ring-bamboo-500" value="bamboo" onchange="applyFilters()">
+                                        <span class="ml-2 text-sm">Bamboo</span>
+                                    </label>
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="filter-material rounded border-gray-300 text-bamboo-600 focus:ring-bamboo-500" value="cane" onchange="applyFilters()">
+                                        <span class="ml-2 text-sm">Cane</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Sort -->
+                            <div>
+                                <h4 class="font-semibold mb-3 text-sm uppercase tracking-wider text-gray-500 dark:text-gray-400">Sort By</h4>
+                                <select id="sort-select" onchange="applyFilters()" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-sm">
+                                    <option value="popular">Popularity</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="newest">Newest</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="flex-1">
+                        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Products injected via JS -->
+                        </div>
+                        <div id="no-results" class="hidden text-center py-20">
+                            <i class="fas fa-search text-6xl text-gray-300 dark:text-gray-700 mb-4"></i>
+                            <p class="text-xl text-gray-500 dark:text-gray-400">No products found matching your criteria</p>
+                            <button onclick="resetFilters()" class="mt-4 text-bamboo-600 hover:underline">Clear all filters</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCT DETAIL SECTION -->
+        <section id="product-detail-section" class="hidden min-h-screen">
+            <div id="product-detail-content">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- ARTISANS SECTION -->
+        <section id="artisans-section" class="hidden min-h-screen">
+            <div class="bg-gradient-to-br from-bamboo-800 to-bamboo-900 text-white py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="font-serif text-5xl font-bold mb-6">Our Master Artisans</h1>
+                    <p class="text-xl text-cream-200 max-w-3xl mx-auto">Meet the skilled hands and warm hearts behind every masterpiece. Each artisan carries forward traditions that have defined Tripura's cultural identity for centuries.</p>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div id="artisans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Artisans injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CULTURE SECTION -->
+        <section id="culture-section" class="hidden min-h-screen">
+            <div class="relative h-[60vh] overflow-hidden">
+                <div class="absolute inset-0 bg-black/50 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=1920&q=80" class="w-full h-full object-cover" alt="Culture">
+                <div class="absolute inset-0 z-20 flex items-center justify-center">
+                    <div class="text-center text-white px-4">
+                        <h1 class="font-serif text-5xl md:text-7xl font-bold mb-6">Tripura's Living Heritage</h1>
+                        <p class="text-xl text-cream-200 max-w-2xl mx-auto">Explore the rich cultural tapestry that inspires our crafts</p>
+                    </div>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=800&q=80" alt="Weaving process" class="rounded-2xl shadow-2xl w-full h-96 object-cover">
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h2 class="font-serif text-3xl font-bold text-bamboo-900 dark:text-cream-200 mb-6">The Art of Weaving</h2>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                            Tripura's handloom tradition dates back centuries, with each community developing distinct patterns and techniques. The iconic Risa cloth, with its intricate geometric designs, is woven on traditional loin looms using techniques passed down through generations.
+                        </p>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                            The weavers use natural dyes extracted from local plants, minerals, and even insects, creating a palette that reflects the region's lush forests and vibrant culture.
+                        </p>
+                        <div class="flex space-x-4">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-bamboo-100 dark:bg-bamboo-900/30 rounded-full flex items-center justify-center text-2xl text-bamboo-600 mb-2">🧵</div>
+                                <div class="text-sm font-medium">Hand Spun</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-risa-100 dark:bg-risa-900/30 rounded-full flex items-center justify-center text-2xl text-risa-600 mb-2">🎨</div>
+                                <div class="text-sm font-medium">Natural Dyes</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-bamboo-100 dark:bg-bamboo-900/30 rounded-full flex items-center justify-center text-2xl text-bamboo-600 mb-2">⏱️</div>
+                                <div class="text-sm font-medium">Days of Work</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blog Posts -->
+                <h2 class="font-serif text-3xl font-bold text-bamboo-900 dark:text-cream-200 mb-8 text-center">Stories from the Land</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <article class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1567225557594-88d73e55f2cb?w=600&q=80" class="w-full h-48 object-cover" alt="Festival">
+                        <div class="p-6">
+                            <div class="text-sm text-bamboo-600 mb-2">Festival Traditions</div>
+                            <h3 class="font-serif text-xl font-bold mb-3">Kharchi Puja: Weaving Prayers into Fabric</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">How the royal festival influences the patterns and colors of traditional Tripuri textiles...</p>
+                            <button class="text-bamboo-600 font-medium text-sm hover:underline">Read More</button>
+                        </div>
+                    </article>
+                    <article class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1595408076683-5d0c523c0386?w=600&q=80" class="w-full h-48 object-cover" alt="Bamboo">
+                        <div class="p-6">
+                            <div class="text-sm text-bamboo-600 mb-2">Craft Process</div>
+                            <h3 class="font-serif text-xl font-bold mb-3">From Forest to Home: The Journey of Bamboo</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Follow the sustainable journey of bamboo from the lush forests of Tripura to your living room...</p>
+                            <button class="text-bamboo-600 font-medium text-sm hover:underline">Read More</button>
+                        </div>
+                    </article>
+                    <article class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1459749411177-0473ef716175?w=600&q=80" class="w-full h-48 object-cover" alt="Artisan">
+                        <div class="p-6">
+                            <div class="text-sm text-bamboo-600 mb-2">Artisan Story</div>
+                            <h3 class="font-serif text-xl font-bold mb-3">The Last Loom: Preserving a Dying Art</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Meet the elderly artisans fighting to keep traditional loin loom weaving alive for the next generation...</p>
+                            <button class="text-bamboo-600 font-medium text-sm hover:underline">Read More</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHECKOUT SECTION -->
+        <section id="checkout-section" class="hidden min-h-screen bg-bamboo-50 dark:bg-gray-900/50 py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="font-serif text-3xl font-bold text-bamboo-900 dark:text-cream-200 mb-8">Checkout</h1>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Shipping Form -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                        <h2 class="font-serif text-xl font-bold mb-6">Shipping Information</h2>
+                        <form id="checkout-form" class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">First Name</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Last Name</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Email</label>
+                                <input type="email" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Address</label>
+                                <input type="text" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" required>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">City</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">PIN Code</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Country</label>
+                                <select class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700">
+                                    <option>India</option>
+                                    <option>United States</option>
+                                    <option>United Kingdom</option>
+                                    <option>Canada</option>
+                                    <option>Australia</option>
+                                </select>
+                            </div>
+                        </form>
+
+                        <h2 class="font-serif text-xl font-bold mt-8 mb-6">Payment Method</h2>
+                        <div class="space-y-3">
+                            <label class="flex items-center p-4 border-2 border-bamboo-200 dark:border-gray-600 rounded-xl cursor-pointer hover:border-bamboo-400 transition-colors">
+                                <input type="radio" name="payment" value="upi" class="mr-3 text-bamboo-600" checked>
+                                <div class="flex-1">
+                                    <div class="font-medium">UPI</div>
+                                    <div class="text-sm text-gray-500">Google Pay, PhonePe, Paytm</div>
+                                </div>
+                                <i class="fas fa-mobile-alt text-2xl text-bamboo-600"></i>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-bamboo-200 dark:border-gray-600 rounded-xl cursor-pointer hover:border-bamboo-400 transition-colors">
+                                <input type="radio" name="payment" value="card" class="mr-3 text-bamboo-600">
+                                <div class="flex-1">
+                                    <div class="font-medium">Credit/Debit Card</div>
+                                    <div class="text-sm text-gray-500">Visa, Mastercard, RuPay</div>
+                                </div>
+                                <i class="fas fa-credit-card text-2xl text-bamboo-600"></i>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-bamboo-200 dark:border-gray-600 rounded-xl cursor-pointer hover:border-bamboo-400 transition-colors">
+                                <input type="radio" name="payment" value="netbanking" class="mr-3 text-bamboo-600">
+                                <div class="flex-1">
+                                    <div class="font-medium">Net Banking</div>
+                                    <div class="text-sm text-gray-500">All major banks</div>
+                                </div>
+                                <i class="fas fa-university text-2xl text-bamboo-600"></i>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div>
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 sticky top-24">
+                            <h2 class="font-serif text-xl font-bold mb-6">Order Summary</h2>
+                            <div id="checkout-items" class="space-y-4 mb-6 max-h-64 overflow-y-auto">
+                                <!-- Items injected via JS -->
+                            </div>
+                            <div class="border-t border-gray-200 dark:border-gray-700 pt-4 space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600 dark:text-gray-400">Subtotal</span>
+                                    <span id="checkout-subtotal">₹0.00</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600 dark:text-gray-400">Shipping</span>
+                                    <span class="text-green-600">Free</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600 dark:text-gray-400">Tax (GST)</span>
+                                    <span id="checkout-tax">₹0.00</span>
+                                </div>
+                                <div class="flex justify-between text-xl font-bold pt-2 border-t border-gray-200 dark:border-gray-700">
+                                    <span>Total</span>
+                                    <span id="checkout-total">₹0.00</span>
+                                </div>
+                            </div>
+                            <button onclick="placeOrder()" class="w-full mt-6 py-4 bg-gradient-to-r from-bamboo-600 to-bamboo-700 text-white rounded-xl font-semibold hover:from-bamboo-700 hover:to-bamboo-800 transition-all transform hover:scale-[1.02] shadow-lg">
+                                Place Order
+                            </button>
+                            <div class="mt-4 flex items-center justify-center space-x-4 text-gray-400 text-sm">
+                                <i class="fas fa-lock"></i>
+                                <span>Secure SSL Encryption</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACCOUNT SECTION -->
+        <section id="account-section" class="hidden min-h-screen py-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-bamboo-700 to-bamboo-800 p-8 text-white">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center text-3xl">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h1 class="font-serif text-2xl font-bold">Welcome back, Guest</h1>
+                                <p class="text-cream-200">Manage your orders and preferences</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div class="p-6 bg-bamboo-50 dark:bg-gray-700/50 rounded-xl">
+                                <div class="text-3xl font-bold text-bamboo-600 mb-1">12</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Orders Placed</div>
+                            </div>
+                            <div class="p-6 bg-risa-50 dark:bg-risa-900/20 rounded-xl">
+                                <div class="text-3xl font-bold text-risa-600 mb-1">5</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Items in Wishlist</div>
+                            </div>
+                        </div>
+                        
+                        <h2 class="font-serif text-xl font-bold mb-4">Recent Orders</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-xl">
+                                <div>
+                                    <div class="font-medium">Order #TRP-2024-001</div>
+                                    <div class="text-sm text-gray-500">March 15, 2024</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-medium">₹4,599</div>
+                                    <div class="text-sm text-green-600">Delivered</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-xl">
+                                <div>
+                                    <div class="font-medium">Order #TRP-2024-002</div>
+                                    <div class="text-sm text-gray-500">April 2, 2024</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-medium">₹2,899</div>
+                                    <div class="text-sm text-blue-600">In Transit</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WISHLIST SECTION -->
+        <section id="wishlist-section" class="hidden min-h-screen py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="font-serif text-3xl font-bold text-bamboo-900 dark:text-cream-200 mb-8">My Wishlist</h1>
+                <div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Wishlist items injected via JS -->
+                </div>
+                <div id="empty-wishlist" class="hidden text-center py-20">
+                    <i class="fas fa-heart text-6xl text-gray-300 dark:text-gray-700 mb-4"></i>
+                    <p class="text-xl text-gray-500 dark:text-gray-400">Your wishlist is empty</p>
+                    <button onclick="showSection('shop')" class="mt-4 px-6 py-3 bg-bamboo-600 text-white rounded-full hover:bg-bamboo-700 transition-colors">Explore Products</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about-section" class="hidden min-h-screen">
+            <div class="relative h-[50vh] overflow-hidden">
+                <div class="absolute inset-0 bg-black/50 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=1920&q=80" class="w-full h-full object-cover" alt="About">
+                <div class="absolute inset-0 z-20 flex items-center justify-center">
+                    <h1 class="font-serif text-5xl md:text-6xl font-bold text-white">About Us</h1>
+                </div>
+            </div>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="prose dark:prose-invert max-w-none">
+                    <p class="text-xl leading-relaxed text-gray-600 dark:text-gray-400 mb-8">
+                        The Tripura Handloom & Handicrafts Development Corporation (THHDC) is a government undertaking dedicated to preserving and promoting the rich artisanal heritage of Tripura. Founded with the vision of empowering local craftspeople, we serve as a bridge between traditional artistry and global markets.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-12">
+                        <div class="bg-bamboo-50 dark:bg-gray-800 p-6 rounded-2xl">
+                            <h3 class="font-serif text-xl font-bold text-bamboo-800 dark:text-cream-200 mb-3">Our Mission</h3>
+                            <p class="text-gray-600 dark:text-gray-400">To preserve indigenous craft techniques while creating sustainable livelihoods for artisan communities across Tripura.</p>
+                        </div>
+                        <div class="bg-risa-50 dark:bg-gray-800 p-6 rounded-2xl">
+                            <h3 class="font-serif text-xl font-bold text-risa-800 dark:text-cream-200 mb-3">Our Vision</h3>
+                            <p class="text-gray-600 dark:text-gray-400">To establish Tripura's handicrafts as globally recognized symbols of quality, authenticity, and cultural richness.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-bamboo-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center font-serif text-xl font-bold">T</div>
+                        <div>
+                            <h3 class="font-serif text-lg font-bold">Tripura Handloom</h3>
+                            <p class="text-xs text-bamboo-300">CRAFTED BY TRADITION</p>
+                        </div>
+                    </div>
+                    <p class="text-bamboo-200 text-sm leading-relaxed mb-4">
+                        Empowering artisans and preserving the rich cultural heritage of Tripura through authentic handcrafted products.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-bamboo-200 text-sm">
+                        <li><button onclick="showSection('shop')" class="hover:text-white transition-colors">Shop All</button></li>
+                        <li><button onclick="showSection('artisans')" class="hover:text-white transition-colors">Our Artisans</button></li>
+                        <li><button onclick="showSection('culture')" class="hover:text-white transition-colors">Cultural Stories</button></li>
+                        <li><button onclick="showSection('about')" class="hover:text-white transition-colors">About Us</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-bold mb-4">Customer Service</h4>
+                    <ul class="space-y-2 text-bamboo-200 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Shipping Info</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Returns & Refunds</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif text-lg font-bold mb-4">Newsletter</h4>
+                    <p class="text-bamboo-200 text-sm mb-4">Subscribe for exclusive offers and cultural stories.</p>
+                    <form class="flex" onsubmit="event.preventDefault(); showToast('Subscribed successfully!', 'success')">
+                        <input type="email" placeholder="Your email" class="flex-1 px-4 py-2 bg-white/10 border border-white/20 rounded-l-lg focus:outline-none focus:border-white/40 text-white placeholder-bamboo-300">
+                        <button type="submit" class="px-4 py-2 bg-risa-700 hover:bg-risa-800 rounded-r-lg transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-bamboo-300 text-sm"> 2024 Tripura Handloom & Handicrafts Development Corporation. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0 text-bamboo-300 text-sm">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Live Chat Widget -->
+    <div class="fixed bottom-6 left-6 z-40">
+        <button onclick="toggleChat()" class="w-14 h-14 bg-bamboo-600 hover:bg-bamboo-700 text-white rounded-full shadow-2xl flex items-center justify-center text-2xl transition-transform hover:scale-110">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div id="chat-window" class="hidden absolute bottom-16 left-0 w-80 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-bamboo-200 dark:border-gray-700 overflow-hidden">
+            <div class="bg-bamboo-700 text-white p-4 flex justify-between items-center">
+                <div>
+                    <h4 class="font-semibold">Live Support</h4>
+                    <p class="text-xs text-bamboo-200">Typically replies in minutes</p>
+                </div>
+                <button onclick="toggleChat()" class="text-white/80 hover:text-white"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="h-64 overflow-y-auto p-4 space-y-3" id="chat-messages">
+                <div class="flex items-start space-x-2">
+                    <div class="w-8 h-8 bg-bamboo-100 rounded-full flex items-center justify-center text-bamboo-600 text-xs"><i class="fas fa-robot"></i></div>
+                    <div class="bg-bamboo-50 dark:bg-gray-700 rounded-lg p-3 text-sm max-w-[80%]">
+                        Hello! Welcome to Tripura Handloom. How can I help you today?
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-200 dark:border-gray-700">
+                <div class="flex space-x-2">
+                    <input type="text" placeholder="Type a message..." class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:border-bamboo-500 dark:bg-gray-700">
+                    <button class="px-3 py-2 bg-bamboo-600 text-white rounded-lg hover:bg-bamboo-700 transition-colors"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Store
+        const products = [
+            {
+                id: 1,
+                name: "Traditional Risa Cloth",
+                category: "clothing",
+                subcategory: "risa",
+                price: 2499,
+                originalPrice: 3299,
+                material: "cotton",
+                rating: 4.8,
+                reviews: 124,
+                image: "https://images.unsplash.com/photo-1610189012906-4e9a6b4d6c5f?w=600&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1610189012906-4e9a6b4d6c5f?w=800&q=80",
+                    "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=800&q=80",
+                    "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=800&q=80"
+                ],
+                description: "Handwoven traditional Risa cloth featuring intricate geometric patterns unique to the Tripuri community. Made using natural dyes and traditional loin loom techniques.",
+                artisan: "Bimala Devi",
+                village: "Kumarghat",
+                badge: "Bestseller",
+                customizable: true
+            },
+            {
+                id: 2,
+                name: "Handloom Cotton Saree",
+                category: "clothing",
+                subcategory: "saree",
+                price: 4899,
+                originalPrice: null,
+                material: "cotton",
+                rating: 4.9,
+                reviews: 89,
+                image: "https://images.unsplash.com/photo-1583391733951-5525b9c97f82?w=600&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1583391733951-5525b9c97f82?w=800&q=80",
+                    "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=800&q=80"
+                ],
+                description: "Elegant handloom cotton saree with traditional Tripura motifs. Lightweight and perfect for both casual and festive occasions.",
+                artisan: "Reema Tripura",
+                village: "Jampuijala",
+                badge: "New Arrival",
+                customizable: false
+            },
+            {
+                id: 3,
+                name: "Bamboo Storage Basket Set",
+                category: "bamboo",
+                subcategory: "basket",
+                price: 1299,
+                originalPrice: 1699,
+                material: "bamboo",
+                rating: 4.7,
+                reviews: 203,
+                image: "https://images.unsplash.com/photo-1595408076683-5d0c523c0386?w=600&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1595408076683-5d0c523c0386?w=800&q=80",
+                    "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=800&q=80"
+                ],
+                description: "Set of 3 handwoven bamboo storage baskets with lids. Perfect for organizing your home while adding a touch of natural elegance.",
+                artisan: "Sukumar Reang",
+                village: "Udaipur",
+                badge: null,
+                customizable: true
+            },
+            {
+                id: 4,
+                name: "Cane Rocking Chair",
+                category: "cane",
+                subcategory: "furniture",
+                price: 8500,
+                originalPrice: 12000,
+                material: "cane",
+                rating: 4.9,
+                reviews: 56,
+                image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80",
+                    "https://images.unsplash.com/photo-1595408076683-5d0c523c0386?w=800&q=80"
+                ],
+                description: "Classic cane rocking chair handcrafted by master artisans. Ergonomically designed for maximum comfort and durability.",
+                artisan: "Manik Das",
+                village: "Sonamura",
+                badge: "Premium",
+                customizable: true
+            },
+            {
+                id: 5,
+                name: "Traditional Shawl",
+                category: "clothing",
+                subcategory: "shawl",
+                price: 1899,
+                originalPrice: 2499,
+                material: "wool",
+                rating: 4.6,
+                reviews: 178,
+                image: "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=600&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=800&q=80",
+                    "https://images.unsplash.com/photo-1610189012906-4e9a6b4d6c5f?w=800&q=80"
+                ],
+                description: "Warm and cozy traditional shawl with intricate tribal patterns. Handwoven using locally sourced wool.",
+                artisan: "Anjali Debbarma",
+                village: "Khowai",
+                badge: null,
+                customizable: false
+            },
+            {
+                id: 6,
+                name: "Bamboo Wall Hanging",
+                category: "decor",
+                subcategory: "wall-hanging",
+                price: 899,
+                originalPrice: null,
+                material: "bamboo",
+                rating: 4.5,
+                reviews: 92,
+                image: "https://images.unsplash.com/photo-1612196808214-b7e239e5bbae?w=600&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1612196808214-b7e239e5bbae?w=800&q=80",
+                    "https://images.unsplash.com/photo-1595408076683-5d0c523c0386?w=800&q=80"
+                ],
+                description: "Beautiful bamboo wall hanging featuring traditional Tripura motifs. Adds a rustic charm to any living space.",
+                artisan: "Ratan Reang",
+                village: "Amarpur",
+                badge: null,
+                customizable: true
+            },
+            {
+                id: 7,
+                name: "Handcrafted Jewelry Box",
+                category: "accessories",
+                subcategory: "box",
+                price: 1599,
+                originalPrice: 1999,
+                material: "bamboo",
+                rating: 4.8,
+                reviews: 134,
+                image: "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=800&q=80",
+                    "https://images.unsplash.com/photo-1595408076683-5d0c523c0386?w=800&q=80"
+                ],
+                description: "Intricately designed bamboo jewelry box with multiple compartments and velvet lining. Perfect for storing precious items.",
+                artisan: "Sunita Tripura",
+                village: "Belonia",
+                badge: "Popular",
+                customizable: true
+            },
+            {
+                id: 8,
+                name: "Cane Coffee Table",
+                category: "cane",
+                subcategory: "furniture",
+                price: 4500,
+                originalPrice: 5999,
+                material: "cane",
+                rating: 4.7,
+                reviews: 45,
+                image: "https://images.unsplash.com/photo-1532372320572-cda25653a26d?w=600&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1532372320572-cda25653a26d?w=800&q=80",
+                    "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80"
+                ],
+                description: "Elegant round cane coffee table with glass top. Lightweight yet sturdy, perfect for modern homes.",
+                artisan: "Pradip Das",
+                village: "Melaghar",
+                badge: null,
+                customizable: true
+            }
+        ];
+
+        const artisans = [
+            {
+                id: 1,
+                name: "Bimala Devi",
+                village: "Kumarghat",
+                craft: "Handloom Weaving",
+                specialty: "Traditional Risa Cloth",
+                experience: 35,
+                image: "https://images.unsplash.com/photo-1459749411177-0473ef716175?w=400&q=80",
+                story: "Bimala Devi has been weaving traditional Risa cloth for over three decades. Her intricate geometric patterns are inspired by the natural landscapes of Tripura.",
+                products: 12
+            },
+            {
+                id: 2,
+                name: "Sukumar Reang",
+                village: "Udaipur",
+                craft: "Bamboo Craft",
+                specialty: "Bamboo Baskets",
+                experience: 28,
+                image: "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=400&q=80",
+                story: "A master bamboo craftsman, Sukumar learned the art from his father. He specializes in creating utility items that blend functionality with artistic beauty.",
+                products: 18
+            },
+            {
+                id: 3,
+                name: "Reema Tripura",
+                village: "Jampuijala",
+                craft: "Handloom Weaving",
+                specialty: "Cotton Sarees",
+                experience: 22,
+                image: "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=400&q=80",
+                story: "Reema is known for her innovative designs that combine traditional Tripura motifs with contemporary styles, making handloom fashion accessible to younger generations.",
+                products: 15
+            },
+            {
+                id: 4,
+                name: "Manik Das",
+                village: "Sonamura",
+                craft: "Cane Furniture",
+                specialty: "Cane Chairs",
+                experience: 40,
+                image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80",
+                story: "With four decades of experience, Manik Das is one of the most respected cane furniture makers in Tripura. His pieces are known for their durability and elegant design.",
+                products: 8
+            },
+            {
+                id: 5,
+                name: "Anjali Debbarma",
+                village: "Khowai",
+                craft: "Handloom Weaving",
+                specialty: "Traditional Shawls",
+                experience: 30,
+                image: "https://images.unsplash.com/photo-1610189012906-4e9a6b4d6c5f?w=400&q=80",
+                story: "Anjali specializes in weaving warm shawls using traditional techniques. Her work helps preserve the wool-weaving tradition of the Debbarma community.",
+                products: 10
+            },
+            {
+                id: 6,
+                name: "Ratan Reang",
+                village: "Amarpur",
+                craft: "Bamboo Craft",
+                specialty: "Decorative Items",
+                experience: 25,
+                image: "https://images.unsplash.com/photo-1595408076683-5d0c523c0386?w=400&q=80",
+                story: "Ratan creates stunning bamboo decorative items that showcase the natural beauty of the material. His wall hangings are particularly sought after.",
+                products: 14
+            }
+        ];
+
+        // State
+        let cart = [];
+        let wishlist = [];
+        let currentCurrency = 'INR';
+        let currentLanguage = 'en';
+        let currentProduct = null;
+
+        // Currency rates
+        const currencyRates = {
+            'INR': 1,
+            'USD': 0.012,
+            'EUR': 0.011,
+            'GBP': 0.0095
+        };
+
+        const currencySymbols = {
+            'INR': '₹',
+            'USD': '$',
+            'EUR': '€',
+            'GBP': '£'
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFeaturedProducts();
+            renderProducts();
+            renderArtisans();
+            updateCartUI();
+            updateWishlistUI();
+            
+            // Scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+
+        // Navigation
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('main > section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show target section
+            const targetSection = document.getElementById(sectionName + '-section');
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            
+            // Update active nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-bamboo-600', 'dark:text-bamboo-400');
+            });
+            
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Dark Mode
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('themeIcon');
+            if (document.documentElement.classList.contains('dark')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Search
+        function toggleSearch() {
+            const overlay = document.getElementById('search-overlay');
+            overlay.classList.toggle('hidden');
+            if (!overlay.classList.contains('hidden')) {
+                document.getElementById('search-input').focus();
+            }
+        }
+
+        function handleSearch(query) {
+            const resultsContainer = document.getElementById('search-results');
+            if (!query.trim()) {
+                resultsContainer.innerHTML = '';
+                return;
+            }
+            
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query.toLowerCase()) ||
+                p.category.toLowerCase().includes(query.toLowerCase()) ||
+                p.artisan.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            resultsContainer.innerHTML = filtered.map(product => `
+                <div class="flex items-center space-x-4 p-3 hover:bg-bamboo-50 dark:hover:bg-gray-700 rounded-lg cursor-pointer transition-colors" onclick="showProductDetail(${product.id}); toggleSearch()">
+                    <img src="${product.image}" class="w-16 h-16 object-cover rounded-lg" alt="${product.name}">
+                    <div class="flex-1">
+                        <h4 class="font-medium">${product.name}</h4>
+                        <p class="text-sm text-gray-500">${formatPrice(product.price)}</p>
+                    </div>
+                    <i class="fas fa-arrow-right text-bamboo-400"></i>
+                </div>
+            `).join('');
+        }
+
+        // Cart Functions
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.toggle('translate-x-full');
+            updateCartUI();
+        }
+
+        function addToCart(productId, quantity = 1) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({ ...product, quantity });
+            }
+            
+            updateCartUI();
+            showToast(`${product.name} added to cart!`, 'success');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartQuantity(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartSubtotal = document.getElementById('cart-subtotal');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center text-gray-500 dark:text-gray-400 py-12">
+                        <i class="fas fa-shopping-basket text-6xl mb-4 text-bamboo-300 dark:text-gray-700"></i>
+                        <p>Your cart is empty</p>
+                        <button onclick="showSection('shop'); toggleCart()" class="mt-4 text-bamboo-600 dark:text-bamboo-400 font-medium hover:underline">Start Shopping</button>
+                    </div>
+                `;
+                cartCount.classList.add('hidden');
+            } else {
+                cartCount.classList.remove('hidden');
+                cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+                
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center space-x-4 bg-white dark:bg-gray-800 p-4 rounded-xl border border-bamboo-100 dark:border-gray-700">
+                        <img src="${item.image}" class="w-20 h-20 object-cover rounded-lg" alt="${item.name}">
+                        <div class="flex-1">
+                            <h4 class="font-medium text-sm mb-1">${item.name}</h4>
+                            <p class="text-bamboo-600 font-semibold text-sm">${formatPrice(item.price)}</p>
+                            <div class="flex items-center space-x-2 mt-2">
+                                <button onclick="updateCartQuantity(${item.id}, -1)" class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center text-xs hover:bg-bamboo-100 dark:border-gray-600 dark:hover:bg-gray-700">-</button>
+                                <span class="text-sm font-medium w-6 text-center">${item.quantity}</span>
+                                <button onclick="updateCartQuantity(${item.id}, 1)" class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center text-xs hover:bg-bamboo-100 dark:border-gray-600 dark:hover:bg-gray-700">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-risa-600 transition-colors">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartSubtotal.textContent = formatPrice(subtotal);
+            cartTotal.textContent = formatPrice(subtotal);
+            
+            // Update checkout if visible
+            updateCheckoutUI();
+        }
+
+        // Wishlist Functions
+        function toggleWishlistItem(productId) {
+            const index = wishlist.indexOf(productId);
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                showToast('Removed from wishlist', 'info');
+            } else {
+                wishlist.push(productId);
+                showToast('Added to wishlist!', 'success');
+            }
+            updateWishlistUI();
+        }
+
+        function updateWishlistUI() {
+            const wishlistCount = document.getElementById('wishlist-count');
+            const wishlistGrid = document.getElementById('wishlist-grid');
+            const emptyWishlist = document.getElementById('empty-wishlist');
+            
+            if (wishlist.length > 0) {
+                wishlistCount.classList.remove('hidden');
+                wishlistCount.textContent = wishlist.length;
+                emptyWishlist.classList.add('hidden');
+                
+                const wishlistProducts = products.filter(p => wishlist.includes(p.id));
+                wishlistGrid.innerHTML = wishlistProducts.map(product => `
+                    <div class="product-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-bamboo-100 dark:border-gray-700">
+                        <div class="relative overflow-hidden aspect-square">
+                            <img src="${product.image}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" alt="${product.name}">
+                            <button onclick="toggleWishlistItem(${product.id})" class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-risa-600 shadow-md hover:scale-110 transition-transform">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-serif font-bold text-lg mb-1">${product.name}</h3>
+                            <p class="text-bamboo-600 font-semibold mb-3">${formatPrice(product.price)}</p>
+                            <button onclick="addToCart(${product.id})" class="w-full py-2 bg-bamboo-600 hover:bg-bamboo-700 text-white rounded-lg transition-colors text-sm font-medium">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                wishlistCount.classList.add('hidden');
+                emptyWishlist.classList.remove('hidden');
+                wishlistGrid.innerHTML = '';
+            }
+        }
+
+        // Product Rendering
+        function renderFeaturedProducts() {
+            const container = document.getElementById('featured-products');
+            const featured = products.slice(0, 5);
+            
+            container.innerHTML = featured.map(product => `
+                <div class="flex-shrink-0 w-72 snap-start">
+                    <div class="product-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-bamboo-100 dark:border-gray-700 h-full">
+                        <div class="relative overflow-hidden aspect-[3/4]">
+                            <img src="${product.image}" class="w-full h-full object-cover" alt="${product.name}">
+                            ${product.badge ? `<span class="absolute top-3 left-3 px-3 py-1 bg-risa-600 text-white text-xs font-bold rounded-full">${product.badge}</span>` : ''}
+                            ${product.customizable ? `<span class="absolute top-3 right-3 px-3 py-1 bg-bamboo-600 text-white text-xs font-bold rounded-full"><i class="fas fa-palette mr-1"></i>Custom</span>` : ''}
+                            <div class="product-overlay absolute inset-0 bg-black/40 flex items-center justify-center space-x-3 opacity-0 transition-opacity duration-300">
+                                <button onclick="showProductDetail(${product.id})" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-bamboo-800 hover:scale-110 transition-transform">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button onclick="addToCart(${product.id})" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-bamboo-800 hover:scale-110 transition-transform">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </button>
+                                <button onclick="toggleWishlistItem(${product.id})" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-risa-600 hover:scale-110 transition-transform">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-serif font-bold text-lg mb-1">${product.name}</h3>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">by ${product.artisan}</p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-bamboo-700 dark:text-bamboo-400 font-bold text-lg">${formatPrice(product.price)}</span>
+                                    ${product.originalPrice ? `<span class="text-gray-400 text-sm line-through ml-2">${formatPrice(product.originalPrice)}</span>` : ''}
+                                </div>
+                                <div class="flex items-center text-yellow-500 text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <span class="ml-1 text-gray-600 dark:text-gray-400">${product.rating}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-bamboo-100 dark:border-gray-700" data-category="${product.category}" data-material="${product.material}" data-price="${product.price}">
+                    <div class="relative overflow-hidden aspect-[3/4]">
+                        <img src="${product.image}" class="w-full h-full object-cover" alt="${product.name}">
+                        ${product.badge ? `<span class="absolute top-3 left-3 px-3 py-1 bg-risa-600 text-white text-xs font-bold rounded-full">${product.badge}</span>` : ''}
+                        ${product.customizable ? `<span class="absolute top-3 right-3 px-3 py-1 bg-bamboo-600 text-white text-xs font-bold rounded-full"><i class="fas fa-palette mr-1"></i>Custom</span>` : ''}
+                        <div class="product-overlay absolute inset-0 bg-black/40 flex items-center justify-center space-x-3">
+                            <button onclick="showProductDetail(${product.id})" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-bamboo-800 hover:scale-110 transition-transform">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button onclick="addToCart(${product.id})" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-bamboo-800 hover:scale-110 transition-transform">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                            <button onclick="toggleWishlistItem(${product.id})" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-risa-600 hover:scale-110 transition-transform">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-lg mb-1">${product.name}</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">by ${product.artisan}</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-bamboo-700 dark:text-bamboo-400 font-bold text-lg">${formatPrice(product.price)}</span>
+                                ${product.originalPrice ? `<span class="text-gray-400 text-sm line-through ml-2">${formatPrice(product.originalPrice)}</span>` : ''}
+                            </div>
+                            <div class="flex items-center text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i>
+                                <span class="ml-1 text-gray-600 dark:text-gray-400">${product.rating}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderArtisans() {
+            const grid = document.getElementById('artisans-grid');
+            grid.innerHTML = artisans.map(artisan => `
+                <div class="artisan-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-bamboo-100 dark:border-gray-700">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="${artisan.image}" class="w-full h-full object-cover" alt="${artisan.name}">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+                            <h3 class="font-serif text-xl font-bold text-white">${artisan.name}</h3>
+                            <p class="text-cream-200 text-sm"><i class="fas fa-map-marker-alt mr-1"></i>${artisan.village}</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-bamboo-100 dark:bg-bamboo-900/30 text-bamboo-700 dark:text-bamboo-400 rounded-full text-xs font-medium">${artisan.craft}</span>
+                            <span class="text-sm text-gray-500">${artisan.experience} years exp.</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">${artisan.story}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">${artisan.products} products</span>
+                            <button onclick="showToast('Support feature coming soon!', 'info')" class="px-4 py-2 bg-bamboo-600 hover:bg-bamboo-700 text-white rounded-lg text-sm font-medium transition-colors">
+                                Support Artisan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Product Detail
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            currentProduct = product;
+            const section = document.getElementById('product-detail-section');
+            const content = document.getElementById('product-detail-content');
+            
+            content.innerHTML = `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                    <button onclick="showSection('shop')" class="mb-6 flex items-center text-gray-500 hover:text-bamboo-600 transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Shop
+                    </button>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Image Gallery -->
+                        <div>
+                            <div class="aspect-square rounded-2xl overflow-hidden bg-gray-100 dark:bg-gray-800 mb-4">
+                                <img id="main-product-image" src="${product.images[0]}" class="w-full h-full object-cover" alt="${product.name}">
+                            </div>
+                            <div class="flex space-x-4">
+                                ${product.images.map((img, idx) => `
+                                    <button onclick="document.getElementById('main-product-image').src='${img}'" class="w-20 h-20 rounded-lg overflow-hidden border-2 border-transparent hover:border-bamboo-500 transition-colors">
+                                        <img src="${img}" class="w-full h-full object-cover" alt="">
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <!-- Product Info -->
+                        <div>
+                            <div class="flex items-center space-x-2 mb-2">
+                                ${product.badge ? `<span class="px-3 py-1 bg-risa-100 dark:bg-risa-900/30 text-risa-700 dark:text-risa-400 rounded-full text-xs font-bold">${product.badge}</span>` : ''}
+                                <span class="px-3 py-1 bg-bamboo-100 dark:bg-bamboo-900/30 text-bamboo-700 dark:text-bamboo-400 rounded-full text-xs font-medium">${product.category}</span>
+                            </div>
+                            <h1 class="font-serif text-3xl font-bold text-bamboo-900 dark:text-cream-200 mb-2">${product.name}</h1>
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    ${Array(5).fill(0).map((_, i) => `<i class="fas fa-star${i < Math.floor(product.rating) ? '' : '-half-alt'}"></i>`).join('')}
+                                    <span class="ml-2 text-gray-600 dark:text-gray-400 text-sm">${product.rating} (${product.reviews} reviews)</span>
+                                </div>
+                            </div>
+                            <div class="flex items-baseline space-x-3 mb-6">
+                                <span class="text-3xl font-bold text-bamboo-700 dark:text-bamboo-400">${formatPrice(product.price)}</span>
+                                ${product.originalPrice ? `<span class="text-xl text-gray-400 line-through">${formatPrice(product.originalPrice)}</span>` : ''}
+                            </div>
+                            
+                            <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">${product.description}</p>
+                            
+                            <!-- Artisan Info -->
+                            <div class="bg-bamboo-50 dark:bg-gray-800 rounded-xl p-4 mb-6 flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-bamboo-200 dark:bg-bamboo-800 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-bamboo-700 dark:text-bamboo-400"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Crafted by ${product.artisan}</div>
+                                    <div class="text-sm text-gray-500">${product.village}, Tripura</div>
+                                </div>
+                            </div>
+                            
+                            ${product.customizable ? `
+                                <div class="mb-6">
+                                    <label class="block text-sm font-medium mb-2">Customize Your Order</label>
+                                    <div class="flex space-x-3">
+                                        <button class="px-4 py-2 border-2 border-bamboo-300 rounded-lg text-sm hover:bg-bamboo-50 dark:hover:bg-gray-800 transition-colors">Size</button>
+                                        <button class="px-4 py-2 border-2 border-bamboo-300 rounded-lg text-sm hover:bg-bamboo-50 dark:hover:bg-gray-800 transition-colors">Color</button>
+                                        <button class="px-4 py-2 border-2 border-bamboo-300 rounded-lg text-sm hover:bg-bamboo-50 dark:hover:bg-gray-800 transition-colors">Pattern</button>
+                                    </div>
+                                </div>
+                            ` : ''}
+                            
+                            <!-- Quantity -->
+                            <div class="flex items-center space-x-4 mb-8">
+                                <div class="flex items-center border border-gray-300 dark:border-gray-600 rounded-lg">
+                                    <button onclick="updateDetailQty(-1)" class="px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">-</button>
+                                    <span id="detail-qty" class="px-4 py-2 font-medium">1</span>
+                                    <button onclick="updateDetailQty(1)" class="px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">+</button>
+                                </div>
+                                <button onclick="addToCartFromDetail()" class="flex-1 py-3 bg-bamboo-700 hover:bg-bamboo-800 text-white rounded-xl font-semibold transition-all transform hover:scale-[1.02] shadow-lg flex items-center justify-center space-x-2">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    <span>Add to Cart</span>
+                                </button>
+                                <button onclick="toggleWishlistItem(${product.id})" class="w-12 h-12 border-2 border-gray-300 dark:border-gray-600 rounded-xl flex items-center justify-center hover:border-risa-500 hover:text-risa-500 transition-colors">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                            
+                            <!-- Shipping Info -->
+                            <div class="flex items-center space-x-6 text-sm text-gray-500 dark:text-gray-400">
+                                <span class="flex items-center"><i class="fas fa-truck mr-2"></i>Free Shipping</span>
+                                <span class="flex items-center"><i class="fas fa-undo mr-2"></i>Easy Returns</span>
+                                <span class="flex items-center"><i class="fas fa-shield-alt mr-2"></i>Secure Payment</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            showSection('product-detail');
+        }
+
+        let detailQty = 1;
+        function updateDetailQty(delta) {
+            detailQty = Math.max(1, detailQty + delta);
+            document.getElementById('detail-qty').textContent = detailQty;
+        }
+
+        function addToCartFromDetail() {
+            if (currentProduct) {
+                addToCart(currentProduct.id, detailQty);
+                detailQty = 1;
+            }
+        }
+
+        // Filters
+        function filterByCategory(category) {
+            showSection('shop');
+            setTimeout(() => {
+                document.querySelectorAll('.filter-category').forEach(cb => {
+                    cb.checked = cb.value === category;
+                });
+                applyFilters();
+            }, 100);
+        }
+
+        function applyFilters() {
+            const selectedCategories = Array.from(document.querySelectorAll('.filter-category:checked')).map(cb => cb.value);
+            const selectedMaterials = Array.from(document.querySelectorAll('.filter-material:checked')).map(cb => cb.value);
+            const maxPrice = document.getElementById('price-range').value;
+            const sortBy = document.getElementById('sort-select').value;
+            
+            let filtered = [...products];
+            
+            if (selectedCategories.length > 0) {
+                filtered = filtered.filter(p => selectedCategories.includes(p.category));
+            }
+            
+            if (selectedMaterials.length > 0) {
+                filtered = filtered.filter(p => selectedMaterials.includes(p.material));
+            }
+            
+            filtered = filtered.filter(p => p.price <= maxPrice);
+            
+            // Sort
+            switch(sortBy) {
+                case 'price-low': filtered.sort((a, b) => a.price - b.price); break;
+                case 'price-high': filtered.sort((a, b) => b.price - a.price); break;
+                case 'newest': filtered.sort((a, b) => b.id - a.id); break;
+                default: filtered.sort((a, b) => b.rating - a.rating);
+            }
+            
+            const grid = document.getElementById('products-grid');
+            const noResults = document.getElementById('no-results');
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+                grid.innerHTML = filtered.map(product => `
+                    <div class="product-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-bamboo-100 dark:border-gray-700">
+                        <div class="relative overflow-hidden aspect-[3/4]">
+                            <img src="${product.image}" class="w-full h-full object-cover" alt="${product.name}">
+                            ${product.badge ? `<span class="absolute top-3 left-3 px-3 py-1 bg-risa-600 text-white text-xs font-bold rounded-full">${product.badge}</span>` : ''}
+                            <div class="product-overlay absolute inset-0 bg-black/40 flex items-center justify-center space-x-3">
+                                <button onclick="showProductDetail(${product.id})" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-bamboo-800 hover:scale-110 transition-transform">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button onclick="addToCart(${product.id})" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-bamboo-800 hover:scale-110 transition-transform">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </button>
+                                <button onclick="toggleWishlistItem(${product.id})" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-risa-600 hover:scale-110 transition-transform">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-serif font-bold text-lg mb-1">${product.name}</h3>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">by ${product.artisan}</p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-bamboo-700 dark:text-bamboo-400 font-bold text-lg">${formatPrice(product.price)}</span>
+                                    ${product.originalPrice ? `<span class="text-gray-400 text-sm line-through ml-2">${formatPrice(product.originalPrice)}</span>` : ''}
+                                </div>
+                                <div class="flex items-center text-yellow-500 text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <span class="ml-1 text-gray-600 dark:text-gray-400">${product.rating}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function resetFilters() {
+            document.querySelectorAll('.filter-category, .filter-material').forEach(cb => cb.checked = false);
+            document.getElementById('price-range').value = 50000;
+            document.getElementById('sort-select').value = 'popular';
+            updatePriceLabel();
+            applyFilters();
+        }
+
+        function updatePriceLabel() {
+            document.getElementById('price-label').textContent = '₹' + document.getElementById('price-range').value;
+        }
+
+        // Checkout
+        function updateCheckoutUI() {
+            const container = document.getElementById('checkout-items');
+            const subtotalEl = document.getElementById('checkout-subtotal');
+            const taxEl = document.getElementById('checkout-tax');
+            const totalEl = document.getElementById('checkout-total');
+            
+            if (!container) return;
+            
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center space-x-4">
+                    <img src="${item.image}" class="w-16 h-16 object-cover rounded-lg" alt="${item.name}">
+                    <div class="flex-1">
+                        <h4 class="font-medium text-sm">${item.name}</h4>
+                        <p class="text-sm text-gray-500">Qty: ${item.quantity}</p>
+                    </div>
+                    <div class="font-semibold">${formatPrice(item.price * item.quantity)}</div>
+                </div>
+            `).join('');
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.18;
+            const total = subtotal + tax;
+            
+            subtotalEl.textContent = formatPrice(subtotal);
+            taxEl.textContent = formatPrice(tax);
+            totalEl.textContent = formatPrice(total);
+        }
+
+        function placeOrder() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!', 'error');
+                return;
+            }
+            showToast('Order placed successfully! Thank you for supporting our artisans.', 'success');
+            cart = [];
+            updateCartUI();
+            showSection('home');
+        }
+
+        // Currency & Language
+        function formatPrice(amount) {
+            const rate = currencyRates[currentCurrency];
+            const symbol = currencySymbols[currentCurrency];
+            const converted = (amount * rate).toFixed(2);
+            return symbol + converted;
+        }
+
+        function setCurrency(currency) {
+            currentCurrency = currency;
+            renderProducts();
+            renderFeaturedProducts();
+            updateCartUI();
+            showToast(`Currency changed to ${currency}`, 'info');
+        }
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            const names = { 'en': 'English', 'bn': 'Bengali', 'hi': 'Hindi' };
+            showToast(`Language changed to ${names[lang]}`, 'info');
+        }
+
+        // Utilities
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-green-600',
+                error: 'bg-risa-600',
+                info: 'bg-bamboo-600'
+            };
+            
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                info: 'fa-info-circle'
+            };
+            
+            toast.className = `toast ${colors[type]} text-white px-6 py-4 rounded-xl shadow-2xl flex items-center space-x-3 min-w-[300px]`;
+            toast.innerHTML = `
+                <i class="fas ${icons[type]} text-xl"></i>
+                <span class="font-medium">${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function toggleChat() {
+            document.getElementById('chat-window').classList.toggle('hidden');
+        }
+
+        function scrollProducts(direction) {
+            const container = document.getElementById('featured-products');
+            const scrollAmount = 300;
+            container.scrollBy({
+                left: direction === 'left' ? -scrollAmount : scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
